@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Rank &amp; Score | TapPlay</title>
+<meta name="description" content="Your TapPlay points, level, badges and score card. Play games, earn points, challenge friends.">
+<link rel="canonical" href="https://mahinm229.github.io/tapplay-games/profile.html">
+<meta property="og:title" content="My Rank &amp; Score | TapPlay">
+<meta property="og:description" content="Your TapPlay points, level, badges and score card. Play games, earn points, challenge friends.">
+<meta property="og:type" content="website">
+
+<link rel="stylesheet" href="assets/style.css">
+
+<meta name="robots" content="noindex"></head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="index.html">Tap<b>Play</b></a>
+<nav class="main">
+<a href="index.html">All Games</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="profile.html">🏆 My Rank</a>
+</nav>
+</div></header>
+
+<main class="wrap">
+<div class="hero"><h1>🏆 My Rank</h1>
+<p id="rankbadge" style="color:var(--accent);font-weight:700;font-size:1.1rem"></p></div>
+<section class="panel">
+<h2>Your player profile</h2>
+<p><label>Display name<br><input id="pname" type="text" maxlength="24" placeholder="e.g. Mahin" style="width:100%;max-width:360px;padding:12px 16px;border-radius:12px;border:1px solid #2b3768;background:#0b1020;color:#eef1ff;font-size:1rem"></label>
+<button class="playbtn" id="savename" style="border:0;cursor:pointer;margin-left:8px">Save name</button></p>
+<div id="stats" style="line-height:2"></div>
+<div style="background:#0b1020;border-radius:999px;height:16px;overflow:hidden;margin:14px 0"><div id="bar" style="height:100%;width:0;background:linear-gradient(90deg,#ffb020,#3dd6c4)"></div></div>
+<p id="nextlevel" style="color:var(--muted)"></p>
+</section>
+<section class="panel">
+<h2>Badges</h2>
+<div id="badges" style="display:flex;gap:10px;flex-wrap:wrap"></div>
+</section>
+<section class="panel">
+<h2>Share your score & challenge friends</h2>
+<p>Send your score card anywhere, or challenge a friend to beat your points.</p>
+<p><button class="playbtn" id="card" style="border:0;cursor:pointer">⬇ Download score card</button>
+<a class="toolbtn" id="washare" target="_blank" rel="noopener" href="#">Share on WhatsApp</a>
+<a class="toolbtn" id="fbshare" target="_blank" rel="noopener" href="#">Share on Facebook</a>
+<button class="toolbtn" id="copylink">Copy challenge link</button></p>
+<canvas id="scorecanvas" width="1200" height="630" style="width:100%;max-width:640px;border-radius:16px;border:1px solid #232c52"></canvas>
+</section>
+<section class="panel">
+<h2>How points work</h2>
+<ul>
+<li>Play a game: <strong>+25 points</strong> per game per day</li>
+<li>Playing time: <strong>+5 points</strong> per minute (first 6 minutes per game)</li>
+<li>Come back daily: streak bonus up to <strong>+100 points</strong></li>
+<li>Share with friends: <strong>+15 points</strong> per day</li>
+</ul>
+<p style="color:var(--muted)">Your profile is stored in your own browser. A global leaderboard with players worldwide is coming in the next phase.</p>
+</section>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  function render(){
+    var p=window.TapPlayProfile.get();var lv=window.TapPlayProfile.level(p.points);
+    document.getElementById('pname').value=p.name||'';
+    document.getElementById('stats').innerHTML=
+      '⭐ Points: <strong>'+p.points+'</strong><br>🎖️ Rank: <strong>'+lv.title+'</strong><br>'+
+      '🎮 Games played: <strong>'+(p.playedCount||0)+'</strong><br>🔥 Day streak: <strong>'+(p.streak||1)+'</strong><br>'+
+      '📣 Shares: <strong>'+(p.shares||0)+'</strong>';
+    if(lv.next){
+      var pct=Math.min(100,Math.round((p.points-lv.floor)/(lv.next[0]-lv.floor)*100));
+      document.getElementById('bar').style.width=pct+'%';
+      document.getElementById('nextlevel').textContent=(lv.next[0]-p.points)+' points to '+lv.next[1];
+    }else{document.getElementById('bar').style.width='100%';document.getElementById('nextlevel').textContent='Top rank reached!';}
+    var badges=[['🎮 First Play',(p.playedCount||0)>=1],['🕹️ 10 Games',(p.playedCount||0)>=10],
+      ['🏟️ 50 Games',(p.playedCount||0)>=50],['🔥 3-Day Streak',(p.streak||1)>=3],
+      ['⚡ 7-Day Streak',(p.streak||1)>=7],['📣 Sharer',(p.shares||0)>=1],
+      ['⭐ 500 Points',p.points>=500],['👑 1500 Points',p.points>=1500]];
+    document.getElementById('badges').innerHTML=badges.map(function(b){
+      return '<span style="padding:9px 15px;border-radius:999px;border:1px solid #2b3768;'+(b[1]?'background:#ffb020;color:#1a1200;font-weight:700':'color:#a7b0d6;opacity:.55')+'">'+b[0]+'</span>';
+    }).join('');
+    var name=p.name||'A TapPlay player';
+    var link=location.origin+location.pathname.replace('profile.html','')+'?challenge='+p.points+'&from='+encodeURIComponent(name);
+    var text='I scored '+p.points+' points ('+lv.title+') on TapPlay free browser games. Can you beat me? '+link;
+    document.getElementById('washare').href='https://wa.me/?text='+encodeURIComponent(text);
+    document.getElementById('fbshare').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(link);
+    document.getElementById('copylink').onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(link);this.textContent='Challenge link copied!';};
+    var c=document.getElementById('scorecanvas'),x=c.getContext('2d');
+    x.fillStyle='#0b1020';x.fillRect(0,0,1200,630);
+    x.fillStyle='#ffb020';x.font='bold 64px system-ui';x.fillText('TapPlay',70,120);
+    x.fillStyle='#eef1ff';x.font='bold 92px system-ui';x.fillText(p.points+' points',70,280);
+    x.font='44px system-ui';x.fillStyle='#3dd6c4';x.fillText(lv.title,70,360);
+    x.fillStyle='#a7b0d6';x.font='38px system-ui';
+    x.fillText(name+' · '+(p.playedCount||0)+' games played · '+(p.streak||1)+'-day streak',70,450);
+    x.fillText('Play free, no download: mahinm229.github.io/tapplay-games',70,540);
+  }
+  render();
+  document.getElementById('savename').onclick=function(){window.TapPlayProfile.saveName(document.getElementById('pname').value.trim());render();};
+  document.getElementById('card').onclick=function(){
+    var a=document.createElement('a');a.download='tapplay-score.png';
+    a.href=document.getElementById('scorecanvas').toDataURL('image/png');a.click();
+  };
+});
+</script>
+
+<footer class="site"><div class="wrap">
+<p><strong>TapPlay</strong> — free browser games, hand-picked, no downloads and no sign-up. Games are provided by their respective developers through the GameDistribution publisher network and remain the property of their owners.</p>
+<nav>
+<a href="about.html">About</a>
+<a href="privacy.html">Privacy Policy</a>
+<a href="contact.html">Contact</a>
+<a href="dmca.html">DMCA / Takedown</a>
+</nav>
+</div></footer>
+<script src="assets/app.js" defer></script>
+<script src="assets/profile.js" defer></script>
+
+</body>
+</html>
