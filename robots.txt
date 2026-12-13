@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mahinm229.github.io/tapplay-games/sitemap.xml

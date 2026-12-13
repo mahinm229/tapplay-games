@@ -1,0 +1,45 @@
+
+:root{--bg:#0b1020;--panel:#141b33;--panel2:#1a2342;--text:#eef1ff;--muted:#a7b0d6;--accent:#ffb020;--accent2:#3dd6c4;--radius:16px}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+header.site{position:sticky;top:0;background:rgba(11,16,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid #232c52;z-index:10}
+header.site .wrap{display:flex;align-items:center;gap:18px;padding-top:12px;padding-bottom:12px}
+.logo{font-weight:800;font-size:1.35rem;color:var(--text)}.logo b{color:var(--accent)}
+nav.main{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap}nav.main a{color:var(--muted);font-weight:600}
+.hero{padding:44px 0 10px;text-align:center}
+.hero h1{font-size:clamp(1.9rem,5vw,3rem);margin:0 0 10px;line-height:1.15}
+.hero p{color:var(--muted);max-width:640px;margin:0 auto}
+.searchbar{margin:24px auto 6px;max-width:520px}
+.searchbar input{width:100%;padding:14px 18px;border-radius:999px;border:1px solid #2b3768;background:var(--panel);color:var(--text);font-size:1rem}
+.pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0 6px}
+.pill{border:1px solid #2b3768;background:var(--panel);color:var(--muted);padding:7px 15px;border-radius:999px;cursor:pointer;font-weight:600;font-size:.92rem}
+.pill.active{background:var(--accent);color:#1a1200;border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;padding:22px 0 34px}
+.card{background:var(--panel);border:1px solid #232c52;border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--panel2)}
+.card .body{padding:13px 15px 15px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{margin:0;font-size:1.05rem}.card h3 a{color:var(--text)}
+.tag{display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent2)}
+.card p{margin:0;color:var(--muted);font-size:.92rem;flex:1}
+.playbtn{display:inline-block;background:var(--accent);color:#1a1200;font-weight:800;padding:9px 18px;border-radius:999px;text-align:center}
+.playbtn:hover{text-decoration:none;filter:brightness(1.07)}
+section.panel{background:var(--panel);border:1px solid #232c52;border-radius:var(--radius);padding:24px;margin:22px 0}
+section.panel h2{margin-top:0}
+.ad-slot{margin:26px auto;text-align:center;color:var(--muted);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
+footer.site{border-top:1px solid #232c52;margin-top:36px;padding:26px 0 40px;color:var(--muted);font-size:.92rem}
+footer.site nav{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px}
+.crumbs{color:var(--muted);font-size:.9rem;padding:18px 0 4px}
+.game-shell{position:relative;background:#000;border-radius:var(--radius);overflow:hidden;border:1px solid #232c52}
+.game-shell .ratio{position:relative;width:100%}
+.game-shell iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.poster{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background-size:cover;background-position:center;cursor:pointer}
+.poster::before{content:"";position:absolute;inset:0;background:rgba(5,8,18,.55)}
+.poster>*{position:relative}
+.bigplay{background:var(--accent);color:#1a1200;font-weight:800;font-size:1.15rem;padding:14px 34px;border-radius:999px;border:0;cursor:pointer}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.toolbtn{background:var(--panel2);color:var(--text);border:1px solid #2b3768;padding:9px 16px;border-radius:999px;cursor:pointer;font-weight:600}
+.guide h2{margin-top:28px}.guide li{margin-bottom:8px}
+.faq dt{font-weight:700;margin-top:16px}.faq dd{margin:4px 0 0;color:var(--muted)}
+.hidden{display:none!important}
+@media(max-width:560px){.grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}}
