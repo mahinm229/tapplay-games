@@ -12,9 +12,11 @@ document.addEventListener('DOMContentLoaded',function(){
     var none=document.getElementById('noresults');
     if(none){var any=[].some.call(cards,function(c){return !c.classList.contains('hidden')});none.classList.toggle('hidden',any);}
   }
-  if(q)q.addEventListener('input',apply);
+  if(q)q.addEventListener('input',function(){document.querySelectorAll('.more-card').forEach(function(c){c.classList.remove('more-card')});var b=document.getElementById('showmore');if(b)b.classList.add('hidden');apply();});
+  var sm=document.getElementById('showmore');
+  if(sm)sm.addEventListener('click',function(){document.querySelectorAll('.more-card').forEach(function(c){c.classList.remove('more-card','hidden')});sm.classList.add('hidden');});
   pills.forEach(function(p){p.addEventListener('click',function(){
-    pills.forEach(function(x){x.classList.remove('active')});p.classList.add('active');cat=p.dataset.cat;apply();
+    pills.forEach(function(x){x.classList.remove('active')});p.classList.add('active');cat=p.dataset.cat;document.querySelectorAll('.more-card').forEach(function(c){c.classList.remove('more-card')});var b=document.getElementById('showmore');if(b)b.classList.add('hidden');apply();
   })});
   // recently played + favourites (local only)
   try{
